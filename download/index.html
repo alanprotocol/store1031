@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>자료 다운로드 — 스토어 1031</title>
+<meta name="description" content="스토어 1031 자료를 PDF로 내려받는 페이지">
+<link rel="canonical" href="https://store1031.com/download/">
+<meta property="og:title" content="자료 다운로드 — 스토어 1031">
+<meta property="og:description" content="스토어 1031 자료를 PDF로 내려받는 페이지">
+<meta property="og:image" content="https://store1031.com/ogimage.png">
+<meta property="og:image:width" content="800">
+<meta property="og:image:height" content="400">
+<meta property="og:url" content="https://store1031.com/download/">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="../assets/fonts/fonts.css">
+<style>
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; background: #F9F9ED; color: #2E4D4F; font-family: 'Pretendard Variable', 'Pretendard', 'Apple SD Gothic Neo', sans-serif; -webkit-font-smoothing: antialiased; word-break: keep-all; }
+a { color: inherit; text-decoration: none; }
+a:focus-visible { outline: 2px solid #9D5928; outline-offset: 4px; }
+header { display: flex; align-items: center; justify-content: space-between; padding: clamp(16px, 2.6vw, 28px) clamp(20px, 4vw, 44px); }
+.wordmark { font-family: 'Recoleta', 'Georgia', serif; font-weight: 700; font-size: clamp(19px, 2.2vw, 23px); letter-spacing: 0.01em; white-space: nowrap; color: #2C4D4F; }
+.wordmark span { color: #995828; }
+.store { font-weight: 600; font-size: clamp(13px, 1.5vw, 16px); color: #2C4D4F; border: 1.5px solid rgba(46,77,79,0.45); border-radius: 999px; padding: 9px 22px; white-space: nowrap; }
+main { flex: 1; width: 100%; max-width: 888px; margin: 0 auto; padding: clamp(56px, 11vh, 120px) clamp(24px, 6vw, 44px) 72px; }
+.eyebrow { margin: 0; text-align: center; font-family: 'Recoleta', 'Georgia', serif; font-weight: 600; font-size: clamp(14px, 1.6vw, 18.5px); letter-spacing: 0.3em; text-indent: 0.3em; color: #9D5928; }
+h1 { margin: clamp(18px, 3vh, 30px) 0 clamp(44px, 8vh, 80px); text-align: center; font-family: 'NEXON Lv2 Gothic', 'Apple SD Gothic Neo', sans-serif; font-weight: 900; font-size: clamp(32px, 5vw, 58px); letter-spacing: -0.02em; line-height: 1.3; }
+ul { list-style: none; margin: 0; padding: 0; border-bottom: 1px solid rgba(46,77,79,0.2); }
+li { display: flex; align-items: center; justify-content: space-between; gap: 20px 32px; padding: 28px 0; border-top: 1px solid rgba(46,77,79,0.2); }
+h2 { margin: 0; font-size: clamp(18px, 2vw, 22px); font-weight: 700; line-height: 1.45; letter-spacing: -0.01em; overflow-wrap: anywhere; }
+li p { margin: 6px 0 0; font-size: 15px; line-height: 1.65; color: #5F6759; }
+.get { flex: none; background: #9D5928; color: #F9F9ED; font-weight: 700; font-size: 16px; padding: 13px 28px; border-radius: 999px; white-space: nowrap; transition: background .2s; }
+.get:hover { background: #7F4619; }
+.empty { margin: 0; padding: 40px 0; text-align: center; border-block: 1px solid rgba(46,77,79,0.2); font-size: 17px; line-height: 1.7; color: #5F6759; }
+footer { padding: 0 24px clamp(14px, 2.2vh, 22px); text-align: center; font-size: clamp(11.5px, 1.2vw, 14.5px); line-height: 1.5; color: #5F6759; }
+footer span { display: inline-block; }
+@media (max-width: 640px) {
+  li { flex-direction: column; align-items: stretch; padding: 24px 0; }
+  .get { text-align: center; }
+}
+</style>
+</head>
+<body>
+<header>
+  <a class="wordmark" href="../">Store <span>1031</span></a>
+  <a class="store" href="https://smartstore.naver.com/cmath/" target="_blank" rel="noopener">Store 1031 바로가기</a>
+</header>
+<main>
+  <p class="eyebrow">DOWNLOAD</p>
+  <h1>자료 다운로드</h1>
+  <div id="list"><p class="empty">자료를 준비하고 있습니다.</p></div>
+</main>
+<footer><span>&lt;스토어 1031&gt; 사고력수학·영재교육 브랜드</span> <span>시매쓰가 만든 프리미엄 교재·교구 편집샵</span></footer>
+
+<script>
+/* 자료 추가: PDF를 download/files/ 폴더에 올리고 아래 목록에 한 줄을 추가합니다.
+   file  올린 파일 이름 (영문 소문자, 숫자, 하이픈 권장)
+   title 화면에 보이는 제목. 내려받는 파일 이름으로도 쓰입니다.
+   note  제목 아래 설명 (생략 가능)
+   예) { file: 'sample.pdf', title: '자료 제목', note: '설명' }, */
+const FILES = [
+];
+
+if (FILES.length) {
+  const ul = document.createElement('ul');
+  for (const { file, title, note } of FILES) {
+    const li = document.createElement('li');
+    const text = document.createElement('div');
+    const h2 = document.createElement('h2');
+    h2.textContent = title;
+    text.append(h2);
+    if (note) {
+      const p = document.createElement('p');
+      p.textContent = note;
+      text.append(p);
+    }
+    const a = document.createElement('a');
+    a.className = 'get';
+    a.href = 'files/' + encodeURIComponent(file);
+    a.download = title + '.pdf';
+    a.textContent = 'PDF 다운로드';
+    a.setAttribute('aria-label', title + ' PDF 다운로드');
+    li.append(text, a);
+    ul.append(li);
+  }
+  document.getElementById('list').replaceChildren(ul);
+}
+</script>
+</body>
+</html>
